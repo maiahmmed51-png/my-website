@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المدونة - AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .blog-hero {
+      background: linear-gradient(135deg, rgba(44, 62, 80, 0.85) 0%, rgba(52, 73, 94, 0.85) 100%), url('https://images.unsplash.com/photo-1552519507-da3effff991c?w=1200&h=400&fit=crop') center/cover;
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .blog-hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .blog-container {
+      padding: 60px 0;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      animation: slideUp 0.6s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .blog-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .blog-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    .blog-content {
+      padding: 20px;
+    }
+
+    .blog-category {
+      display: inline-block;
+      background: #e74c3c;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .blog-title {
+      font-size: 20px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .blog-card:hover .blog-title {
+      color: #e74c3c;
+    }
+
+    .blog-excerpt {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .blog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-light);
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+    }
+
+    .read-more {
+      color: #e74c3c;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .read-more:hover {
+      color: #c0392b;
+      transform: translateX(-5px);
+    }
+
+    .blog-detail {
+      display: none;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      animation: slideUp 0.6s ease;
+    }
+
+    .blog-detail.active {
+      display: block;
+    }
+
+    .blog-detail h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-size: 36px;
+    }
+
+    .blog-detail-meta {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #eee;
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .blog-detail p {
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .blog-detail h3 {
+      color: #e74c3c;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    .blog-detail ul {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .blog-detail ul li {
+      margin-bottom: 10px;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    .back-to-blog {
+      color: #e74c3c;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 20px;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .back-to-blog:hover {
+      transform: translateX(10px);
+      color: #c0392b;
+    }
+
+    .featured {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white !important;
+    }
+
+    .featured .blog-title {
+      color: white;
+    }
+
+    .featured .blog-card:hover .blog-title {
+      color: white;
+    }
+
+    .featured .blog-excerpt {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .blog-hero {
+        padding: 60px 20px;
+      }
+
+      .blog-hero h1 {
+        font-size: 32px;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .blog-detail {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .blog-hero {
+        padding: 40px 15px;
+      }
+
+      .blog-hero h1 {
+        font-size: 24px;
+      }
+
+      .blog-hero p {
+        font-size: 14px;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .blog-card {
+        border-radius: 8px;
+      }
+
+      .blog-content {
+        padding: 15px;
+      }
+
+      .blog-title {
+        font-size: 16px;
+      }
+
+      .blog-excerpt {
+        font-size: 12px;
+      }
+
+      .blog-detail {
+        padding: 15px;
+      }
+
+      .blog-detail h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">AutoDrive</div>
+      <ul class="nav-links">
+        <li><a href="index.html#home" data-i18n="home">الرئيسية</a></li>
+        <li><a href="index.html#cars" data-i18n="cars">السيارات</a></li>
+        <li><a href="services.html" data-i18n="services">الخدمات</a></li>
+        <li><a href="about.html" data-i18n="about">عننا</a></li>
+        <li><a href="blog.html" data-i18n="blog">المدونة</a></li>
+        <li><a href="index.html#contact" data-i18n="contact-us">تواصل معنا</a></li>
+        <li><a href="login.html" class="btn-login" data-i18n="login">دخول</a></li>
+        <li><a href="admin.html"><i class="fas fa-sliders-h"></i> الإدارة</a></li>
+      </ul>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- Blog Hero -->
+  <section class="blog-hero">
+    <div class="container">
+      <h1>مدونة AutoDrive</h1>
+      <p style="font-size: 18px;">اقرأ أحدث المقالات والنصائح حول عالم السيارات</p>
+    </div>
+  </section>
+
+  <!-- Blog Container -->
+  <div class="container blog-container">
+    <!-- Blog List View -->
+    <div id="blogList">
+      <h2 style="color: var(--primary-color); margin-bottom: 30px;">أحدث المقالات</h2>
+      <div class="blog-grid">
+        <!-- Featured Post -->
+        <div class="blog-card featured">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop'); background-size: cover; background-position: center;">
+          </div>
+          <div class="blog-content">
+            <span class="blog-category" style="background: white; color: var(--primary-color);">مميز</span>
+            <h3 class="blog-title">أفضل السيارات الكهربائية في 2024</h3>
+            <p class="blog-excerpt">دليل شامل لأفضل السيارات الكهربائية المتاحة في السوق الحالي مع مقارنة الأسعار والمواصفات.</p>
+            <div class="blog-meta">
+              <span>📅 2024-01-25</span>
+              <a class="read-more" onclick="showBlogPost(1)">اقرأ المزيد →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 1 -->
+        <div class="blog-card">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=300&fit=crop'); background-size: cover; background-position: center;">
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">نصائح الشراء</span>
+            <h3 class="blog-title">كيفية اختيار السيارة المناسبة</h3>
+            <p class="blog-excerpt">نصائح مهمة لاختيار السيارة التي تناسب احتياجاتك وميزانيتك بشكل أفضل.</p>
+            <div class="blog-meta">
+              <span>📅 2024-01-20</span>
+              <a class="read-more" onclick="showBlogPost(2)">اقرأ المزيد →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="blog-card">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1486962912807-2d4e3e1b2c73?w=400&h=300&fit=crop'); background-size: cover; background-position: center;">
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">الصيانة</span>
+            <h3 class="blog-title">دليل صيانة السيارة الدوري</h3>
+            <p class="blog-excerpt">معلومات مهمة عن الصيانة الدورية للسيارة والعناية بمحركها لضمان أطول عمر افتراضي.</p>
+            <div class="blog-meta">
+              <span>📅 2024-01-18</span>
+              <a class="read-more" onclick="showBlogPost(3)">اقرأ المزيد →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="blog-card">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1532192515889-62fb097b4e39?w=400&h=300&fit=crop'); background-size: cover; background-position: center;">
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">التمويل</span>
+            <h3 class="blog-title">خيارات التمويل والقروض</h3>
+            <p class="blog-excerpt">شرح مفصل لجميع خيارات التمويل المتاحة وكيفية اختيار الأنسب لك.</p>
+            <div class="blog-meta">
+              <span>📅 2024-01-15</span>
+              <a class="read-more" onclick="showBlogPost(4)">اقرأ المزيد →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 4 -->
+        <div class="blog-card">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400&h=300&fit=crop'); background-size: cover; background-position: center;">
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">سباقات</span>
+            <h3 class="blog-title">أسرع السيارات في العالم</h3>
+            <p class="blog-excerpt">مراجعة شاملة لأسرع السيارات المنتجة حالياً والتي تحطم الأرقام القياسية.</p>
+            <div class="blog-meta">
+              <span>📅 2024-01-12</span>
+              <a class="read-more" onclick="showBlogPost(5)">اقرأ المزيد →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 5 -->
+        <div class="blog-card">
+          <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1559508615-cd4628902d4a?w=400&h=300&fit=crop'); background-size: cover; background-position: center;">
+          </div>
+          <div class="blog-content">
+            <span class="blog-category">الاستدامة</span>
+            <h3 class="blog-title">السيارات الصديقة للبيئة</h3>
+            <p class="blog-excerpt">معلومات عن السيارات الصديقة للبيئة وأثرها على المحافظة على الطبيعة.</p>
+            <div class="blog-meta">
+              <span>📅 2024-01-10</span>
+              <a class="read-more" onclick="showBlogPost(6)">اقرأ المزيد →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Detail View -->
+    <div id="blogDetail" class="blog-detail">
+      <span class="back-to-blog" onclick="backToBlogList()">← العودة للمقالات</span>
+      <div id="postContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 30px;">
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">عن AutoDrive</h4>
+        <p style="opacity: 0.8; line-height: 1.6; font-size: 14px;">منصة موثوقة لبيع وشراء السيارات الفاخرة والحديثة. نوفر أفضل الأسعار والخدمات العالمية.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">الخدمات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🔍 فحص شامل</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">💳 تمويل مرن</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🚚 توصيل مجاني</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🛡️ ضمان شامل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">معلومات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="about.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">عننا</a></li>
+          <li style="margin-bottom: 10px;"><a href="blog.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">المدونة</a></li>
+          <li style="margin-bottom: 10px;"><a href="index.html#contact" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">تواصل معنا</a></li>
+          <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">تابعنا</h4>
+        <div class="social-links" style="gap: 15px;">
+          <a href="https://facebook.com/autodrive" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">f</a>
+          <a href="https://twitter.com/autodrive" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Twitter">𝕏</a>
+          <a href="https://instagram.com/autodrive" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">📷</a>
+          <a href="https://linkedin.com/company/autodrive" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">in</a>
+        </div>
+        <h4 style="margin-top: 30px; margin-bottom: 15px; font-size: 16px;">الاتصال</h4>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📞 +966 50 123 4567</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">✉️ info@autodrive.com</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📍 الرياض، السعودية</p>
+      </div>
+    </div>
+    <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+      <p style="margin-bottom: 15px;">&copy; 2024 AutoDrive. جميع الحقوق محفوظة.</p>
+      <p style="opacity: 0.8; font-size: 12px;">موقع آمن وموثوق | حماية البيانات الشخصية | شهادات أمان دولية 🔒</p>
+    </div>
+  </footer>
+
+  <script>
+    const blogPosts = {
+      1: {
+        title: 'أفضل السيارات الكهربائية في 2024',
+        author: 'محمد أحمد',
+        date: '2024-01-25',
+        category: 'مميز',
+        content: `
+          <h2>أفضل السيارات الكهربائية في 2024</h2>
+          <div class="blog-detail-meta">
+            <span>بواسطة: محمد أحمد</span>
+            <span>📅 2024-01-25</span>
+            <span>⏱️ قراءة 5 دقائق</span>
+          </div>
+          
+          <p>السيارات الكهربائية أصبحت الخيار الأول للكثيرين في السنوات الأخيرة. تطورت التكنولوجيا بشكل كبير وأصبحت هذه السيارات توفر أداءً ممتازاً وكفاءة عالية.</p>
+          
+          <h3>Tesla Model 3</h3>
+          <p>تعتبر Tesla Model 3 من أفضل الخيارات في الفئة المتوسطة. توفر هذه السيارة مسافة قيادة تصل إلى 500 كم على شحنة واحدة، وتتمتع بتصميم عصري وتقنيات حديثة.</p>
+          
+          <h3>BMW i4</h3>
+          <p>سيارة فاخرة توفر أداءً عالياً وراحة كاملة. تجمع بين الكفاءة الكهربائية والرفاهية التي تشتهر بها BMW.</p>
+          
+          <h3>Porsche Taycan</h3>
+          <p>للباحثين عن الأداء العالي، تقدم Porsche Taycan تسارعاً مذهلاً وقيادة ديناميكية.</p>
+          
+          <h3>المميزات العامة للسيارات الكهربائية</h3>
+          <ul>
+            <li>تكاليف تشغيلية منخفضة جداً</li>
+            <li>الحفاظ على البيئة والقضاء على التلوث</li>
+            <li>أداء قوي وتسارع سريع</li>
+            <li>تقنيات حديثة وآمنة</li>
+            <li>راحة عالية وانخفاض الضوضاء</li>
+          </ul>
+          
+          <p>إذا كنت تفكر في شراء سيارة كهربائية، فهذه هي أفضل الخيارات المتاحة الآن.</p>
+        `
+      },
+      2: {
+        title: 'كيفية اختيار السيارة المناسبة',
+        author: 'فاطمة علي',
+        date: '2024-01-20',
+        content: `
+          <h2>كيفية اختيار السيارة المناسبة</h2>
+          <div class="blog-detail-meta">
+            <span>بواسطة: فاطمة علي</span>
+            <span>📅 2024-01-20</span>
+            <span>⏱️ قراءة 6 دقائق</span>
+          </div>
+          
+          <p>اختيار السيارة المناسبة قرار مهم يتطلب دراسة وتفكيراً. هناك عدة عوامل يجب أن تأخذها بعين الاعتبار.</p>
+          
+          <h3>1. تحديد الميزانية</h3>
+          <p>أول خطوة هي تحديد كم يمكنك أن تنفق على السيارة. تذكر أن هناك تكاليف إضافية مثل التأمين والصيانة.</p>
+          
+          <h3>2. اختيار نوع السيارة</h3>
+          <ul>
+            <li>سيارة عائلية: مريحة وفسيحة</li>
+            <li>سيارة رياضية: أداء عالي</li>
+            <li>سيارة SUV: قدرات دفع أفضل</li>
+            <li>سيارة كهربائية: صديقة للبيئة</li>
+          </ul>
+          
+          <h3>3. فحص السيارة المستعملة</h3>
+          <p>إذا كنت تفكر في شراء سيارة مستعملة، فتأكد من فحصها بعناية من قبل متخصص.</p>
+          
+          <p>باتباع هذه النصائح، ستتمكن من اختيار السيارة المناسبة التي تناسب احتياجاتك وميزانيتك.</p>
+        `
+      },
+      3: {
+        title: 'دليل صيانة السيارة الدوري',
+        author: 'خالد سليم',
+        date: '2024-01-18',
+        content: `
+          <h2>دليل صيانة السيارة الدوري</h2>
+          <div class="blog-detail-meta">
+            <span>بواسطة: خالد سليم</span>
+            <span>📅 2024-01-18</span>
+            <span>⏱️ قراءة 7 دقائق</span>
+          </div>
+          
+          <p>الصيانة الدورية للسيارة ضرورية جداً لضمان عملها بكفاءة وطول عمرها.</p>
+          
+          <h3>الصيانة الشهرية</h3>
+          <ul>
+            <li>فحص ضغط الإطارات</li>
+            <li>فحص مستوى الزيت</li>
+            <li>فحص السوائل الأخرى</li>
+          </ul>
+          
+          <h3>الصيانة كل 6 أشهر</h3>
+          <ul>
+            <li>تغيير فلتر الهواء</li>
+            <li>تنظيف البطارية</li>
+            <li>فحص الفرامل</li>
+          </ul>
+          
+          <h3>الصيانة السنوية</h3>
+          <ul>
+            <li>تغيير زيت المحرك</li>
+            <li>فحص شامل للمحرك</li>
+            <li>فحص نظام التبريد</li>
+          </ul>
+          
+          <p>الاهتمام بالصيانة الدورية سيوفر عليك الكثير من المشاكل والتكاليف المستقبلية.</p>
+        `
+      },
+      4: {
+        title: 'خيارات التمويل والقروض',
+        author: 'نور محمد',
+        date: '2024-01-15',
+        content: `
+          <h2>خيارات التمويل والقروض</h2>
+          <div class="blog-detail-meta">
+            <span>بواسطة: نور محمد</span>
+            <span>📅 2024-01-15</span>
+            <span>⏱️ قراءة 5 دقائق</span>
+          </div>
+          
+          <p>التمويل والقروض هي الطريقة الأساسية لشراء السيارات. إليك خيارات التمويل المختلفة.</p>
+          
+          <h3>القرض البنكي</h3>
+          <p>توفر البنوك قروضاً بفائدة معينة. تحتاج إلى موافقة بنكية وتوفير ضمانات.</p>
+          
+          <h3>التمويل من الوكيل</h3>
+          <p>يمكن تمويل السيارة مباشرة من الوكيل مع فائدة تنافسية.</p>
+          
+          <h3>الإيجار التمويلي</h3>
+          <p>خيار جديد يسمح باستخدام السيارة مع دفع أقساط شهرية.</p>
+          
+          <p>اختر الخيار الذي يناسب وضعك المالي بشكل أفضل.</p>
+        `
+      },
+      5: {
+        title: 'أسرع السيارات في العالم',
+        author: 'أحمد العتيبي',
+        date: '2024-01-12',
+        content: `
+          <h2>أسرع السيارات في العالم</h2>
+          <div class="blog-detail-meta">
+            <span>بواسطة: أحمد العتيبي</span>
+            <span>📅 2024-01-12</span>
+            <span>⏱️ قراءة 6 دقائق</span>
+          </div>
+          
+          <p>هناك سيارات رياضية تحطم أرقاماً قياسية في السرعة. دعنا نتعرف على أسرعها.</p>
+          
+          <h3>Bugatti Bolide</h3>
+          <p>تعتبر Bugatti Bolide من أسرع السيارات، مع سرعة قصوى تصل إلى 500 كم/س.</p>
+          
+          <h3>SSC Tuatara</h3>
+          <p>سيارة أمريكية حطمت الأرقام القياسية بسرعة قصوى تزيد عن 480 كم/س.</p>
+          
+          <h3>Koenigsegg Jesko</h3>
+          <p>سيارة سويدية فاخرة بأداء عالي جداً.</p>
+          
+          <p>هذه السيارات تمثل قمة التطور التكنولوجي في صناعة السيارات.</p>
+        `
+      },
+      6: {
+        title: 'السيارات الصديقة للبيئة',
+        author: 'ليلى الزيدي',
+        date: '2024-01-10',
+        content: `
+          <h2>السيارات الصديقة للبيئة</h2>
+          <div class="blog-detail-meta">
+            <span>بواسطة: ليلى الزيدي</span>
+            <span>📅 2024-01-10</span>
+            <span>⏱️ قراءة 5 دقائق</span>
+          </div>
+          
+          <p>الحفاظ على البيئة أصبح أولوية، والسيارات الصديقة للبيئة هي المستقبل.</p>
+          
+          <h3>السيارات الكهربائية</h3>
+          <p>لا تصدر أي انبعاثات وتعمل بطاقة نظيفة.</p>
+          
+          <h3>السيارات الهجينة</h3>
+          <p>تجمع بين المحرك الكهربائي والوقود لكفاءة أفضل.</p>
+          
+          <h3>السيارات الصديقة للبيئة</h3>
+          <ul>
+            <li>استهلاك وقود منخفض</li>
+            <li>انبعاثات قليلة</li>
+            <li>مواد قابلة لإعادة التدوير</li>
+          </ul>
+          
+          <p>اختيار سيارة صديقة للبيئة يساهم في حماية كوكبنا.</p>
+        `
+      }
+    };
+
+    function showBlogPost(postId) {
+      const post = blogPosts[postId];
+      document.getElementById('blogList').style.display = 'none';
+      document.getElementById('blogDetail').classList.add('active');
+      document.getElementById('postContent').innerHTML = post.content;
+      window.scrollTo(0, 0);
+    }
+
+    function backToBlogList() {
+      document.getElementById('blogList').style.display = 'block';
+      document.getElementById('blogDetail').classList.remove('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

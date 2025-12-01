@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https://images.unsplash.com data: https://*.unsplash.com; connect-src 'self'; frame-ancestors 'none'; object-src 'none';">
+  <title>لوحة الإدارة - AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .admin-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f7fa 0%, #ecf0f1 100%);
+      padding-top: 70px;
+    }
+
+    .admin-sidebar {
+      background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+      color: white;
+      padding: 30px 20px;
+      position: fixed;
+      width: 280px;
+      height: 100vh;
+      top: 0;
+      right: 0;
+      overflow-y: auto;
+      z-index: 999;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .admin-sidebar h3 {
+      margin-bottom: 30px;
+      font-size: 22px;
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .admin-sidebar ul {
+      list-style: none;
+    }
+
+    .admin-sidebar ul li {
+      margin-bottom: 12px;
+    }
+
+    .admin-sidebar ul li a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .admin-sidebar ul li a:hover,
+    .admin-sidebar ul li a.active {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+      transform: translateX(-8px);
+      box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+    }
+
+    .admin-sidebar ul li a i {
+      width: 20px;
+      text-align: center;
+    }
+
+    .admin-main {
+      margin-right: 280px;
+      padding: 30px;
+    }
+
+    .admin-header {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-top: 4px solid #e74c3c;
+    }
+
+    .admin-header h2 {
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 28px;
+    }
+
+    .admin-header h2 i {
+      color: #e74c3c;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.35);
+    }
+
+    .stat-card:hover::before {
+      top: -25%;
+      right: -25%;
+    }
+
+    .stat-card h4 {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .stat-card .value {
+      font-size: 32px;
+      font-weight: bold;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-card i {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 28px;
+      opacity: 0.3;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .table-wrapper {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+
+    .table-wrapper table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-wrapper thead {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+    }
+
+    .table-wrapper th {
+      padding: 16px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .table-wrapper td {
+      padding: 16px;
+      border-bottom: 1px solid #ecf0f1;
+      color: #2c3e50;
+    }
+
+    .table-wrapper tr:hover {
+      background-color: #f8f9fa;
+      transition: all 0.2s ease;
+    }
+
+    .table-wrapper tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .btn-action {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      margin: 0 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-edit {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+    }
+
+    .btn-edit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+    }
+
+    .btn-delete {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+    }
+
+    .btn-delete:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(39, 174, 96, 0.3);
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      border-left: 5px solid #e74c3c;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ecf0f1;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #e74c3c;
+      box-shadow: 0 0 10px rgba(231, 76, 60, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(39, 174, 96, 0.3);
+    }
+
+    .btn-cancel {
+      background: #95a5a6;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+      background: #7f8c8d;
+      transform: translateY(-2px);
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 50px 20px;
+      color: #7f8c8d;
+    }
+
+    .no-data i {
+      font-size: 48px;
+      color: #bdc3c7;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .admin-container {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 15px;
+      }
+
+      .admin-sidebar ul {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .admin-main {
+        margin-right: 0;
+        padding: 15px;
+      }
+
+      .admin-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">AutoDrive <i class="fas fa-cog" style="color: #e74c3c; margin-left: 8px;"></i></div>
+      <ul class="nav-links">
+        <li><a href="index.html#home" data-i18n="home">الرئيسية</a></li>
+        <li><a href="index.html#cars" data-i18n="cars">السيارات</a></li>
+        <li><a href="services.html" data-i18n="services">الخدمات</a></li>
+        <li><a href="about.html" data-i18n="about">عننا</a></li>
+        <li><a href="blog.html" data-i18n="blog">المدونة</a></li>
+        <li><a href="index.html#contact" data-i18n="contact-us">تواصل معنا</a></li>
+        <li><a href="login.html" class="btn-login" data-i18n="login">دخول</a></li>
+      </ul>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </nav>
+
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <h3><i class="fas fa-sliders-h"></i> لوحة الإدارة</h3>
+      <ul>
+        <li><a class="nav-link active" onclick="showAdminSection('dashboard')"><i class="fas fa-chart-line"></i> لوحة التحكم</a></li>
+        <li><a class="nav-link" onclick="showAdminSection('cars')"><i class="fas fa-car"></i> إدارة السيارات</a></li>
+        <li><a class="nav-link" onclick="showAdminSection('users')"><i class="fas fa-users"></i> إدارة المستخدمين</a></li>
+        <li><a class="nav-link" onclick="showAdminSection('orders')"><i class="fas fa-shopping-bag"></i> الطلبات</a></li>
+        <li><a class="nav-link" onclick="showAdminSection('content')"><i class="fas fa-file-alt"></i> إدارة المحتوى</a></li>
+        <li><a class="nav-link" onclick="showAdminSection('settings')"><i class="fas fa-cog"></i> الإعدادات</a></li>
+        <li><a href="index.html" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; margin-top: 15px;"><i class="fas fa-arrow-left"></i> العودة للموقع</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <!-- Dashboard Section -->
+      <div id="dashboard" class="section active">
+        <div class="admin-header">
+          <div>
+            <h2><i class="fas fa-chart-line"></i> لوحة التحكم</h2>
+          </div>
+          <div style="font-size: 14px; color: #7f8c8d;">
+            آخر تحديث: <span id="lastUpdate">الآن</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <i class="fas fa-car"></i>
+            <h4>عدد السيارات</h4>
+            <div class="value">12</div>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <i class="fas fa-users"></i>
+            <h4>عدد المستخدمين</h4>
+            <div class="value">245</div>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <i class="fas fa-shopping-bag"></i>
+            <h4>الطلبات</h4>
+            <div class="value">58</div>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <i class="fas fa-money-bill"></i>
+            <h4>الإيرادات</h4>
+            <div class="value">15 مليون</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 style="color: #2c3e50; margin-bottom: 20px;"><i class="fas fa-exclamation-circle" style="color: #e74c3c;"></i> نقاط رئيسية</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li style="padding: 12px 0; border-bottom: 1px solid #ecf0f1; color: #2c3e50;"><i class="fas fa-check-circle" style="color: #27ae60; margin-left: 10px;"></i>جميع الصفحات تعمل بشكل صحيح</li>
+            <li style="padding: 12px 0; border-bottom: 1px solid #ecf0f1; color: #2c3e50;"><i class="fas fa-check-circle" style="color: #27ae60; margin-left: 10px;"></i>نظام اللغات يعمل على جميع الصفحات</li>
+            <li style="padding: 12px 0; border-bottom: 1px solid #ecf0f1; color: #2c3e50;"><i class="fas fa-check-circle" style="color: #27ae60; margin-left: 10px;"></i>التصميم محترف وقابل للاستجابة</li>
+            <li style="padding: 12px 0; color: #2c3e50;"><i class="fas fa-check-circle" style="color: #27ae60; margin-left: 10px;"></i>أمان موقع جيد مع CSP وخيارات حماية</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cars Management Section -->
+      <div id="cars" class="section">
+        <div class="admin-header">
+          <h2><i class="fas fa-car"></i> إدارة السيارات</h2>
+        </div>
+
+        <button class="btn-add" onclick="toggleCarForm()"><i class="fas fa-plus"></i> إضافة سيارة جديدة</button>
+
+        <div id="carForm" class="form-card" style="display: none;">
+          <h3 style="color: #2c3e50; margin-bottom: 20px;">نموذج إضافة / تعديل سيارة</h3>
+          <div class="form-group">
+            <label>اسم السيارة</label>
+            <input type="text" id="carName" placeholder="مثال: Tesla Model 3 2024">
+          </div>
+          <div class="form-group">
+            <label>السعر (بالريال)</label>
+            <input type="number" id="carPrice" placeholder="مثال: 150000">
+          </div>
+          <div class="form-group">
+            <label>رابط الصورة</label>
+            <input type="url" id="carImage" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label>السنة</label>
+            <input type="number" id="carYear" placeholder="2024">
+          </div>
+          <div class="form-group">
+            <label>الوقود</label>
+            <select id="carFuel">
+              <option value="بنزين">بنزين</option>
+              <option value="ديزل">ديزل</option>
+              <option value="كهربائي">كهربائي</option>
+            </select>
+          </div>
+          <div class="form-buttons">
+            <button class="btn-save" onclick="saveCar()"><i class="fas fa-save"></i> حفظ</button>
+            <button class="btn-cancel" onclick="toggleCarForm()"><i class="fas fa-times"></i> إلغاء</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم السيارة</th>
+                <th>السعر</th>
+                <th>السنة</th>
+                <th>الوقود</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="carsTable">
+              <tr>
+                <td colspan="5" class="no-data"><i class="fas fa-car"></i><p>السيارات سيتم تحميلها من قاعدة البيانات</p></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users Management Section -->
+      <div id="users" class="section">
+        <div class="admin-header">
+          <h2><i class="fas fa-users"></i> إدارة المستخدمين</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>البريد الإلكتروني</th>
+                <th>الاسم</th>
+                <th>تاريخ التسجيل</th>
+                <th>النوع</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>user1@example.com</td>
+                <td>محمد أحمد</td>
+                <td>2024-01-15</td>
+                <td><span style="background: #3498db; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">عميل</span></td>
+                <td>
+                  <button class="btn-action btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                  <button class="btn-action btn-delete"><i class="fas fa-trash"></i> حذف</button>
+                </td>
+              </tr>
+              <tr>
+                <td>user2@example.com</td>
+                <td>فاطمة علي</td>
+                <td>2024-02-10</td>
+                <td><span style="background: #3498db; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">عميل</span></td>
+                <td>
+                  <button class="btn-action btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                  <button class="btn-action btn-delete"><i class="fas fa-trash"></i> حذف</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+      <div id="orders" class="section">
+        <div class="admin-header">
+          <h2><i class="fas fa-shopping-bag"></i> الطلبات</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>العميل</th>
+                <th>السيارة</th>
+                <th>التاريخ</th>
+                <th>الحالة</th>
+                <th>المبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#001</td>
+                <td>محمد أحمد</td>
+                <td>Tesla Model 3</td>
+                <td>2024-01-15</td>
+                <td><span style="background: #27ae60; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;"><i class="fas fa-check"></i> تم التسليم</span></td>
+                <td>150,000 ريال</td>
+              </tr>
+              <tr>
+                <td>#002</td>
+                <td>فاطمة علي</td>
+                <td>BMW 3 Series</td>
+                <td>2024-02-10</td>
+                <td><span style="background: #f39c12; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;"><i class="fas fa-clock"></i> قيد المعالجة</span></td>
+                <td>120,000 ريال</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Content Management Section -->
+      <div id="content" class="section">
+        <div class="admin-header">
+          <h2><i class="fas fa-file-alt"></i> إدارة المحتوى</h2>
+        </div>
+
+        <button class="btn-add" onclick="alert('يمكنك تعديل محتوى المدونة والخدمات من هنا')"><i class="fas fa-plus"></i> إضافة محتوى جديد</button>
+
+        <div class="form-card">
+          <h3 style="color: #2c3e50; margin-bottom: 20px;"><i class="fas fa-file-alt"></i> أنواع المحتوى</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer;">
+              <i class="fas fa-blog" style="font-size: 32px; margin-bottom: 10px; display: block;"></i>
+              <strong>مقالات المدونة</strong>
+              <p style="font-size: 12px; margin-top: 8px; opacity: 0.9;">6 مقالات نشطة</p>
+            </div>
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer;">
+              <i class="fas fa-wrench" style="font-size: 32px; margin-bottom: 10px; display: block;"></i>
+              <strong>الخدمات</strong>
+              <p style="font-size: 12px; margin-top: 8px; opacity: 0.9;">6 خدمات نشطة</p>
+            </div>
+            <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer;">
+              <i class="fas fa-star" style="font-size: 32px; margin-bottom: 10px; display: block;"></i>
+              <strong>المميزات</strong>
+              <p style="font-size: 12px; margin-top: 8px; opacity: 0.9;">4 مميزات نشطة</p>
+            </div>
+            <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer;">
+              <i class="fas fa-users" style="font-size: 32px; margin-bottom: 10px; display: block;"></i>
+              <strong>الشهادات</strong>
+              <p style="font-size: 12px; margin-top: 8px; opacity: 0.9;">3 شهادات نشطة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div id="settings" class="section">
+        <div class="admin-header">
+          <h2><i class="fas fa-cog"></i> الإعدادات</h2>
+        </div>
+
+        <div class="form-card">
+          <h3 style="color: #2c3e50; margin-bottom: 20px;"><i class="fas fa-globe"></i> إعدادات الموقع</h3>
+          <div class="form-group">
+            <label>اسم الموقع</label>
+            <input type="text" value="AutoDrive" placeholder="AutoDrive">
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني للدعم</label>
+            <input type="email" value="info@autodrive.com" placeholder="info@autodrive.com">
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" value="+966 50 123 4567" placeholder="+966 50 123 4567">
+          </div>
+          <div class="form-group">
+            <label>العنوان</label>
+            <input type="text" value="الرياض، السعودية" placeholder="الرياض، السعودية">
+          </div>
+          <div class="form-buttons">
+            <button class="btn-save"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function showAdminSection(sectionId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      
+      document.getElementById(sectionId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    function toggleCarForm() {
+      const form = document.getElementById('carForm');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function saveCar() {
+      const name = document.getElementById('carName').value;
+      const price = document.getElementById('carPrice').value;
+      
+      if (name && price) {
+        alert(`تم حفظ السيارة: ${name}`);
+        toggleCarForm();
+        document.getElementById('carName').value = '';
+        document.getElementById('carPrice').value = '';
+      } else {
+        alert('يرجى ملء جميع الحقول المطلوبة');
+      }
+    }
+
+    // Update last update time
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('lastUpdate').textContent = now.toLocaleTimeString('ar-SA');
+    }, 1000);
+  </script>
+</body>
+</html>

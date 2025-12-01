@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https://images.unsplash.com data: https://*.unsplash.com; connect-src 'self'; frame-ancestors 'none'; object-src 'none';">
+  <title>الخدمات - AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .services-hero {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #0d47a1 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .services-hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--primary-color);
+      text-align: center;
+      animation: slideUp 0.6s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .service-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      color: var(--primary-color);
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .service-card p {
+      color: var(--text-dark);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .service-features {
+      text-align: right;
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .service-features ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .service-features li {
+      color: var(--text-dark);
+      padding: 8px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .service-features li:last-child {
+      border-bottom: none;
+    }
+
+    .service-features li:before {
+      content: "✓ ";
+      color: var(--secondary-color);
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .process-section {
+      background: var(--light-bg);
+      padding: 60px 20px;
+      border-radius: 12px;
+      margin-bottom: 80px;
+    }
+
+    .process-section h2 {
+      text-align: center;
+      color: var(--primary-color);
+      font-size: 36px;
+      margin-bottom: 50px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .process-step {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 auto 15px;
+    }
+
+    .process-step h4 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      color: var(--text-light);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #0d47a1 100%);
+      color: white;
+      padding: 60px 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .cta-section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .cta-button {
+      background: white;
+      color: var(--primary-color);
+      padding: 15px 40px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .services-hero h1 {
+        font-size: 32px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">AutoDrive</div>
+      <ul class="nav-links">
+        <li><a href="index.html#home" data-i18n="home">الرئيسية</a></li>
+        <li><a href="index.html#cars" data-i18n="cars">السيارات</a></li>
+        <li><a href="services.html" data-i18n="services">الخدمات</a></li>
+        <li><a href="about.html" data-i18n="about">عننا</a></li>
+        <li><a href="blog.html" data-i18n="blog">المدونة</a></li>
+        <li><a href="index.html#contact" data-i18n="contact-us">تواصل معنا</a></li>
+        <li><a href="login.html" class="btn-login" data-i18n="login">دخول</a></li>
+        <li><a href="admin.html"><i class="fas fa-sliders-h"></i> الإدارة</a></li>
+      </ul>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="services-hero">
+    <div class="container">
+      <h1>خدماتنا</h1>
+      <p style="font-size: 18px; opacity: 0.9;">مجموعة شاملة من الخدمات لجعل عملية شراء السيارة سهلة وآمنة</p>
+    </div>
+  </section>
+
+  <!-- Services Container -->
+  <div class="services-container">
+    <!-- Services Grid -->
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>فحص شامل</h3>
+        <p>نفحص كل سيارة بعناية فائقة من قبل متخصصين معتمدين</p>
+        <div class="service-features">
+          <ul>
+            <li>فحص المحرك</li>
+            <li>فحص الهيكل</li>
+            <li>فحص الكهرباء</li>
+            <li>فحص الأداء</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>التوثيق الكامل</h3>
+        <p>جميع الأوراق والتوثيقات صحيحة وموثقة قانونياً</p>
+        <div class="service-features">
+          <ul>
+            <li>سند السيارة</li>
+            <li>التأمين</li>
+            <li>الفحص الدوري</li>
+            <li>الضمان الكامل</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div class="service-icon">💳</div>
+        <h3>خيارات تمويل</h3>
+        <p>تمويل مرن مع أقساط شهرية مناسبة لميزانيتك</p>
+        <div class="service-features">
+          <ul>
+            <li>قروض بنكية</li>
+            <li>تمويل فوري</li>
+            <li>أقساط مرنة</li>
+            <li>لا فوائد مخفية</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card">
+        <div class="service-icon">🚚</div>
+        <h3>التوصيل المجاني</h3>
+        <p>نوصل سيارتك مباشرة إلى منزلك أو مكان عملك</p>
+        <div class="service-features">
+          <ul>
+            <li>توصيل سريع</li>
+            <li>توصيل آمن</li>
+            <li>مؤمّن بالكامل</li>
+            <li>بدون تكاليف إضافية</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="service-card">
+        <div class="service-icon">🛡️</div>
+        <h3>الضمان الممتد</h3>
+        <p>ضمان شامل يغطي جميع أجزاء السيارة الرئيسية</p>
+        <div class="service-features">
+          <ul>
+            <li>ضمان 12 شهر</li>
+            <li>تغطية شاملة</li>
+            <li>صيانة مجانية</li>
+            <li>دعم 24/7</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="service-card">
+        <div class="service-icon">💬</div>
+        <h3>خدمة العملاء</h3>
+        <p>فريق متخصص جاهز للإجابة على كل استفسارات</p>
+        <div class="service-features">
+          <ul>
+            <li>دعم هاتفي</li>
+            <li>دعم واتس</li>
+            <li>دعم بريدي</li>
+            <li>رد سريع</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process Section -->
+    <section class="process-section">
+      <h2>خطوات الشراء</h2>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h4>البحث</h4>
+          <p>ابحث عن السيارة التي تناسبك من بين آلاف الخيارات</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h4>الاستفسار</h4>
+          <p>تواصل معنا واستفسر عن كل التفاصيل التي تريدها</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h4>الفحص</h4>
+          <p>افحص السيارة بنفسك أو اعتمد على فحصنا الشامل</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <h4>الاتفاق</h4>
+          <p>اتفق على السعر والشروط وأكمل الإجراءات</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">5</div>
+          <h4>التوثيق</h4>
+          <p>أكمل جميع الأوراق والتوثيق القانوني</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">6</div>
+          <h4>التسليم</h4>
+          <p>استلم سيارتك وابدأ رحلتك معها</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <h2>هل أنت مستعد لشراء السيارة المثالية؟</h2>
+      <p>انضم إلى آلاف العملاء الراضين وجد سيارتك اليوم</p>
+      <button class="cta-button" onclick="window.location.href='index.html#cars'">ابحث الآن</button>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 30px;">
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">عن AutoDrive</h4>
+        <p style="opacity: 0.8; line-height: 1.6; font-size: 14px;">منصة موثوقة لبيع وشراء السيارات الفاخرة والحديثة. نوفر أفضل الأسعار والخدمات العالمية.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">الخدمات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🔍 فحص شامل</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">💳 تمويل مرن</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🚚 توصيل مجاني</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🛡️ ضمان شامل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">معلومات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="about.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">عننا</a></li>
+          <li style="margin-bottom: 10px;"><a href="blog.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">المدونة</a></li>
+          <li style="margin-bottom: 10px;"><a href="index.html#contact" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">تواصل معنا</a></li>
+          <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">تابعنا</h4>
+        <div class="social-links" style="gap: 15px;">
+          <a href="https://facebook.com/autodrive" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">f</a>
+          <a href="https://twitter.com/autodrive" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Twitter">𝕏</a>
+          <a href="https://instagram.com/autodrive" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">📷</a>
+          <a href="https://linkedin.com/company/autodrive" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">in</a>
+        </div>
+        <h4 style="margin-top: 30px; margin-bottom: 15px; font-size: 16px;">الاتصال</h4>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📞 +966 50 123 4567</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">✉️ info@autodrive.com</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📍 الرياض، السعودية</p>
+      </div>
+    </div>
+    <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+      <p style="margin-bottom: 15px;">&copy; 2024 AutoDrive. جميع الحقوق محفوظة.</p>
+      <p style="opacity: 0.8; font-size: 12px;">موقع آمن وموثوق | حماية البيانات الشخصية | شهادات أمان دولية 🔒</p>
+    </div>
+  </footer>
+</footer>
+  <script src="script.js"></script>
+</body>
+</html>

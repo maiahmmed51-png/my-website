@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عن AutoDrive - منصة بيع السيارات</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #0d47a1 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .about-hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .about-section {
+      margin-bottom: 80px;
+      animation: slideUp 0.6s ease;
+    }
+
+    .about-section h2 {
+      color: var(--primary-color);
+      font-size: 36px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+
+    .about-text h3 {
+      color: var(--primary-color);
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      color: var(--text-dark);
+      line-height: 1.8;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .value-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      border-top: 4px solid var(--primary-color);
+      transition: all 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .value-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .value-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      color: var(--text-light);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .team-member {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .member-image {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    .member-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .member-info h3 {
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+
+    .member-info p {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .member-social {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .member-social a {
+      width: 30px;
+      height: 30px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .member-social a:hover {
+      background: var(--secondary-color);
+      transform: scale(1.1);
+    }
+
+    .stats-section {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #0d47a1 100%);
+      color: white;
+      padding: 60px 20px;
+      border-radius: 12px;
+      margin-bottom: 50px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat {
+      animation: slideUp 0.6s ease;
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero h1 {
+        font-size: 32px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        height: 250px;
+        font-size: 60px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">AutoDrive</div>
+      <ul class="nav-links">
+        <li><a href="index.html#home" data-i18n="home">الرئيسية</a></li>
+        <li><a href="index.html#cars" data-i18n="cars">السيارات</a></li>
+        <li><a href="services.html" data-i18n="services">الخدمات</a></li>
+        <li><a href="about.html" data-i18n="about">عننا</a></li>
+        <li><a href="blog.html" data-i18n="blog">المدونة</a></li>
+        <li><a href="index.html#contact" data-i18n="contact-us">تواصل معنا</a></li>
+        <li><a href="login.html" class="btn-login" data-i18n="login">دخول</a></li>
+        <li><a href="admin.html"><i class="fas fa-sliders-h"></i> الإدارة</a></li>
+      </ul>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="container">
+      <h1>عن AutoDrive</h1>
+      <p style="font-size: 18px; opacity: 0.9;">منصة موثوقة لبيع وشراء السيارات بأفضل الأسعار والخدمات</p>
+    </div>
+  </section>
+
+  <!-- About Container -->
+  <div class="about-container">
+    <!-- Our Story -->
+    <section class="about-section">
+      <h2>قصتنا</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>البداية المتواضعة</h3>
+          <p>بدأنا رحلتنا عام 2020 برؤية بسيطة: توفير منصة موثوقة وسهلة الاستخدام لبيع وشراء السيارات.</p>
+          <p>لاحظنا أن السوق يفتقر إلى منصة موثوقة توفر تجربة شراء آمنة وشفافة. قررنا تغيير هذا الواقع.</p>
+          <p>اليوم، خدمنا أكثر من 50,000 عميل وساعدناهم في إيجاد السيارة المثالية.</p>
+        </div>
+        <div class="about-image">
+          🚗
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="about-section">
+      <h2>قيمنا</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">💎</div>
+          <h3>الجودة</h3>
+          <p>نختار أفضل السيارات ونفحصها بعناية لضمان رضاك التام</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3>الشفافية</h3>
+          <p>كل المعلومات واضحة وصريحة بدون إخفاء أي تفاصيل</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <h3>السرعة</h3>
+          <p>معاملتك السريعة وتسليم السيارة في أسرع وقت</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🛡️</div>
+          <h3>الأمان</h3>
+          <p>حماية كاملة لك وضماناتك القانونية والتأمينية</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">عميل راضي</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">10K+</div>
+          <div class="stat-label">سيارة متاحة</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">معدل الرضا</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">خدمة العملاء</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="about-section">
+      <h2>فريقنا</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-image">👨‍💼</div>
+          <div class="member-info">
+            <h3>أحمد محمود</h3>
+            <p>الرئيس التنفيذي</p>
+            <div class="member-social">
+              <a href="#">f</a>
+              <a href="#">t</a>
+              <a href="#">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-image">👩‍💼</div>
+          <div class="member-info">
+            <h3>فاطمة السعيد</h3>
+            <p>مدير العمليات</p>
+            <div class="member-social">
+              <a href="#">f</a>
+              <a href="#">t</a>
+              <a href="#">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-image">👨‍💻</div>
+          <div class="member-info">
+            <h3>محمد علي</h3>
+            <p>مدير التكنولوجيا</p>
+            <div class="member-social">
+              <a href="#">f</a>
+              <a href="#">t</a>
+              <a href="#">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-image">👩‍💻</div>
+          <div class="member-info">
+            <h3>سارة الحمادي</h3>
+            <p>مدير خدمة العملاء</p>
+            <div class="member-social">
+              <a href="#">f</a>
+              <a href="#">t</a>
+              <a href="#">in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 30px;">
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">عن AutoDrive</h4>
+        <p style="opacity: 0.8; line-height: 1.6; font-size: 14px;">منصة موثوقة لبيع وشراء السيارات الفاخرة والحديثة. نوفر أفضل الأسعار والخدمات العالمية.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">الخدمات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🔍 فحص شامل</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">💳 تمويل مرن</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🚚 توصيل مجاني</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🛡️ ضمان شامل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">معلومات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="about.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">عننا</a></li>
+          <li style="margin-bottom: 10px;"><a href="blog.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">المدونة</a></li>
+          <li style="margin-bottom: 10px;"><a href="index.html#contact" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">تواصل معنا</a></li>
+          <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">تابعنا</h4>
+        <div class="social-links" style="gap: 15px;">
+          <a href="https://facebook.com/autodrive" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">f</a>
+          <a href="https://twitter.com/autodrive" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Twitter">𝕏</a>
+          <a href="https://instagram.com/autodrive" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">📷</a>
+          <a href="https://linkedin.com/company/autodrive" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">in</a>
+        </div>
+        <h4 style="margin-top: 30px; margin-bottom: 15px; font-size: 16px;">الاتصال</h4>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📞 +966 50 123 4567</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">✉️ info@autodrive.com</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📍 الرياض، السعودية</p>
+      </div>
+    </div>
+    <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+      <p style="margin-bottom: 15px;">&copy; 2024 AutoDrive. جميع الحقوق محفوظة.</p>
+      <p style="opacity: 0.8; font-size: 12px;">موقع آمن وموثوق | حماية البيانات الشخصية | شهادات أمان دولية 🔒</p>
+    </div>
+  </footer>
+</footer>
+  <script src="script.js"></script>
+</body>
+</html>

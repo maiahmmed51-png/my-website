@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoDrive - منصة بيع السيارات الرائدة</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">AutoDrive</div>
+      <ul class="nav-links">
+        <li><a href="#home" data-i18n="home">الرئيسية</a></li>
+        <li><a href="#cars" data-i18n="cars">السيارات</a></li>
+        <li><a href="services.html" data-i18n="services">الخدمات</a></li>
+        <li><a href="about.html" data-i18n="about">عننا</a></li>
+        <li><a href="blog.html" data-i18n="blog">المدونة</a></li>
+        <li><a href="#contact" data-i18n="contact-us">تواصل معنا</a></li>
+        <li><a href="login.html" class="btn-login" data-i18n="login">دخول</a></li>
+        <li style="border-left: 1px solid rgba(255,255,255,0.3); padding-left: 15px;">
+          <select id="languageSelector" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ddd; background: white; color: var(--primary-color); font-weight: bold; cursor: pointer;">
+            <option value="ar" selected>العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="zh">中文</option>
+          </select>
+        </li>
+        <li style="border-left: 1px solid rgba(255,255,255,0.3); padding-left: 15px;">
+          <a href="admin.html" style="color: white; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 5px;"><i class="fas fa-sliders-h"></i> الإدارة</a>
+        </li>
+      </ul>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title" data-i18n="hero-title">اكتشف سيارتك المثالية</h1>
+      <p class="hero-subtitle" data-i18n="hero-subtitle">أكبر منصة لبيع وشراء السيارات الفاخرة والحديثة في العالم</p>
+      <button class="btn btn-primary" onclick="document.getElementById('cars').scrollIntoView({behavior: 'smooth'})">ابحث الآن</button>
+    </div>
+    <div class="hero-image">
+      <div class="car-showcase" style="background-image: url('https://images.unsplash.com/photo-1629462556877-1f2f16ce6e2e?w=600&h=400&fit=crop'); background-size: cover; background-position: center; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);"></div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="container">
+      <h2 data-i18n="search-title">ابحث عن سيارتك</h2>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="البحث بالعلامة التجارية أو النموذج..." data-i18n-placeholder="search-placeholder">
+        <select id="filterBrand">
+          <option value="" data-i18n="all-brands">جميع العلامات</option>
+          <option value="toyota">تويوتا</option>
+          <option value="bmw">بي إم دبليو</option>
+          <option value="mercedes">مرسيدس</option>
+          <option value="tesla">تيسلا</option>
+          <option value="audi">أودي</option>
+        </select>
+        <button class="btn btn-search" onclick="filterCars()" data-i18n="search-btn">بحث</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cars Section -->
+  <section id="cars" class="cars-section">
+    <div class="container">
+      <h2 data-i18n="available-cars">السيارات المتاحة</h2>
+      <div class="cars-grid" id="carsGrid">
+        <!-- Cars will be dynamically loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <h2 data-i18n="why-autodrive">لماذا اختيار AutoDrive؟</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✓</div>
+          <h3 data-i18n="low-prices">أسعار منخفضة</h3>
+          <p data-i18n="low-prices-desc">أفضل الأسعار المضمونة في السوق</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3 data-i18n="safe-trusted">آمن وموثوق</h3>
+          <p data-i18n="safe-trusted-desc">فحص كامل للسيارة قبل البيع</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3 data-i18n="easy-use">سهل الاستخدام</h3>
+          <p data-i18n="easy-use-desc">تطبيق بسيط وسريع للبحث</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3 data-i18n="free-delivery">توصيل مجاني</h3>
+          <p data-i18n="free-delivery-desc">نوصل سيارتك أينما تكون</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2 data-i18n="customer-opinions">آراء العملاء</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p>"تجربة رائعة وسهلة جداً. وجدت سيارتي المثالية بسهولة!"</p>
+          <h4>محمد أحمد</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>"الفريق رائع جداً والخدمة ممتازة. أنصح الجميع!"</p>
+          <h4>فاطمة علي</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>"أفضل موقع شفته لشراء السيارات. جودة عالية وأمان كامل."</p>
+          <h4>خالد سليم</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2>تواصل معنا</h2>
+      <form class="contact-form">
+        <input type="text" placeholder="اسمك" required>
+        <input type="email" placeholder="بريدك الإلكتروني" required>
+        <textarea placeholder="رسالتك..."></textarea>
+        <button type="submit" class="btn btn-primary">إرسال</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 30px;">
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">عن AutoDrive</h4>
+        <p style="opacity: 0.8; line-height: 1.6; font-size: 14px;">منصة موثوقة لبيع وشراء السيارات الفاخرة والحديثة. نوفر أفضل الأسعار والخدمات العالمية.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">الخدمات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🔍 فحص شامل</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">💳 تمويل مرن</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🚚 توصيل مجاني</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🛡️ ضمان شامل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">معلومات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="about.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">عننا</a></li>
+          <li style="margin-bottom: 10px;"><a href="blog.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">المدونة</a></li>
+          <li style="margin-bottom: 10px;"><a href="#contact" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">تواصل معنا</a></li>
+          <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">تابعنا</h4>
+        <div class="social-links" style="gap: 15px;">
+          <a href="https://facebook.com/autodrive" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">f</a>
+          <a href="https://twitter.com/autodrive" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Twitter">𝕏</a>
+          <a href="https://instagram.com/autodrive" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">📷</a>
+          <a href="https://linkedin.com/company/autodrive" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">in</a>
+        </div>
+        <h4 style="margin-top: 30px; margin-bottom: 15px; font-size: 16px;">الاتصال</h4>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📞 +966 50 123 4567</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">✉️ info@autodrive.com</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📍 الرياض، السعودية</p>
+      </div>
+    </div>
+    <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+      <p style="margin-bottom: 15px;">&copy; 2024 AutoDrive. جميع الحقوق محفوظة.</p>
+      <p style="opacity: 0.8; font-size: 12px;">موقع آمن وموثوق | حماية البيانات الشخصية | شهادات أمان دولية 🔒</p>
+    </div>
+  </footer>
+
+  <!-- Car Modal -->
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

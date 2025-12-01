@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https://images.unsplash.com data: https://*.unsplash.com; connect-src 'self'; frame-ancestors 'none'; object-src 'none';">
+  <title>لوحة التحكم - AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+      background-color: #f5f5f5;
+      padding-top: 60px;
+    }
+
+    .sidebar {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #0d47a1 100%);
+      color: white;
+      padding: 20px;
+      position: fixed;
+      width: 250px;
+      height: 100vh;
+      top: 0;
+      right: 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      display: block;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(-10px);
+    }
+
+    .main-content {
+      margin-right: 250px;
+      padding: 30px;
+    }
+
+    .dashboard-header {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 255, 0.1);
+      border-right: 4px solid var(--primary-color);
+    }
+
+    .stat-card h4 {
+      color: var(--text-light);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .stat-card .value {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .cart-table {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cart-table th {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 15px;
+      text-align: right;
+    }
+
+    .cart-table td {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-table tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .remove-btn {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .remove-btn:hover {
+      background-color: #ff5252;
+      transform: scale(1.05);
+    }
+
+    .cart-summary {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-summary .total {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .checkout-btn {
+      background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(26, 115, 232, 0.4);
+    }
+
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .favorite-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .favorite-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .favorite-image {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .favorite-details {
+      padding: 15px;
+    }
+
+    .favorite-details h4 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    .favorite-details p {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .favorite-price {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--secondary-color);
+    }
+
+    .profile-form {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+    }
+
+    .profile-form .form-group {
+      margin-bottom: 20px;
+    }
+
+    .profile-form label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-weight: bold;
+    }
+
+    .profile-form input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .profile-form input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 10px rgba(26, 115, 232, 0.2);
+    }
+
+    .profile-form button {
+      background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .profile-form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(26, 115, 232, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        gap: 20px;
+      }
+
+      .sidebar ul {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .main-content {
+        margin-right: 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">AutoDrive</div>
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <a href="index.html" style="color: white; text-decoration: none;">← الرئيسية</a>
+        <a href="admin.html" style="color: white; text-decoration: none; display:flex; align-items:center; gap:8px;"><i class="fas fa-sliders-h"></i> الإدارة</a>
+        <button onclick="logout()" style="background: var(--secondary-color); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">تسجيل الخروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>قائمتي</h3>
+      <ul>
+        <li><a class="nav-link active" onclick="showSection('overview')">نظرة عامة</a></li>
+        <li><a class="nav-link" onclick="showSection('cart')">🛒 سلة التسوق</a></li>
+        <li><a class="nav-link" onclick="showSection('favorites')">❤️ المفضلة</a></li>
+        <li><a class="nav-link" onclick="showSection('orders')">📦 طلباتي</a></li>
+        <li><a class="nav-link" onclick="showSection('profile')">👤 حسابي</a></li>
+        <li><a class="nav-link" onclick="showSection('settings')">⚙️ الإعدادات</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <div class="user-info">
+          <div class="user-avatar">م</div>
+          <div>
+            <h3>مرحباً، محمد أحمد</h3>
+            <p style="color: var(--text-light); font-size: 14px;">مستخدم منذ 2024</p>
+          </div>
+        </div>
+        <div style="text-align: left;">
+          <p style="color: var(--text-light); font-size: 14px;">البريد الإلكتروني: info@example.com</p>
+        </div>
+      </div>
+
+      <!-- Overview Section -->
+      <div id="overview" class="section active">
+        <h2 style="color: var(--primary-color); margin-bottom: 20px;">نظرة عامة على حسابك</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h4>إجمالي الطلبات</h4>
+            <div class="value">12</div>
+          </div>
+          <div class="stat-card">
+            <h4>السيارات المفضلة</h4>
+            <div class="value">5</div>
+          </div>
+          <div class="stat-card">
+            <h4>المحفوظات</h4>
+            <div class="value">8</div>
+          </div>
+          <div class="stat-card">
+            <h4>مبلغ الإنفاق</h4>
+            <div class="value">₽ 450K</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Section -->
+      <div id="cart" class="section">
+        <h2 style="color: var(--primary-color); margin-bottom: 20px;">🛒 سلة التسوق</h2>
+        <div class="cart-table">
+          <table>
+            <thead>
+              <tr>
+                <th>السيارة</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Toyota Camry 2023</td>
+                <td>85,000 ريال</td>
+                <td>1</td>
+                <td>85,000 ريال</td>
+                <td><button class="remove-btn">حذف</button></td>
+              </tr>
+              <tr>
+                <td>BMW 3 Series 2022</td>
+                <td>120,000 ريال</td>
+                <td>1</td>
+                <td>120,000 ريال</td>
+                <td><button class="remove-btn">حذف</button></td>
+              </tr>
+              <tr>
+                <td>Tesla Model 3 2023</td>
+                <td>150,000 ريال</td>
+                <td>1</td>
+                <td>150,000 ريال</td>
+                <td><button class="remove-btn">حذف</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cart-summary">
+          <div>
+            <p style="color: var(--text-light); margin-bottom: 5px;">الإجمالي النهائي:</p>
+            <div class="total">355,000 ريال</div>
+          </div>
+          <button class="checkout-btn" onclick="checkout()">إكمال الشراء</button>
+        </div>
+      </div>
+
+      <!-- Favorites Section -->
+      <div id="favorites" class="section">
+        <h2 style="color: var(--primary-color); margin-bottom: 20px;">❤️ السيارات المفضلة</h2>
+        <div class="favorites-grid">
+          <div class="favorite-card">
+            <div class="favorite-image" style="background-image: url('https://images.unsplash.com/photo-1560958089-b8a63c51c1f1?w=300&h=180&fit=crop'); background-size: cover; background-position: center;">
+            </div>
+            <div class="favorite-details">
+              <h4>Tesla Model 3</h4>
+              <p>2023 • كهربائي • 5,000 كم</p>
+              <div class="favorite-price">150,000 ريال</div>
+              <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">عرض التفاصيل</button>
+            </div>
+          </div>
+          <div class="favorite-card">
+            <div class="favorite-image" style="background-image: url('https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=300&h=180&fit=crop'); background-size: cover; background-position: center;">
+            </div>
+            <div class="favorite-details">
+              <h4>BMW 3 Series</h4>
+              <p>2022 • ديزل • 25,000 كم</p>
+              <div class="favorite-price">120,000 ريال</div>
+              <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">عرض التفاصيل</button>
+            </div>
+          </div>
+          <div class="favorite-card">
+            <div class="favorite-image" style="background-image: url('https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=300&h=180&fit=crop'); background-size: cover; background-position: center;">
+            </div>
+            <div class="favorite-details">
+              <h4>Toyota Camry</h4>
+              <p>2023 • بنزين • 15,000 كم</p>
+              <div class="favorite-price">85,000 ريال</div>
+              <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">عرض التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+      <div id="orders" class="section">
+        <h2 style="color: var(--primary-color); margin-bottom: 20px;">📦 طلباتي السابقة</h2>
+        <div class="cart-table">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>السيارة</th>
+                <th>التاريخ</th>
+                <th>الحالة</th>
+                <th>المبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#001</td>
+                <td>Honda Civic</td>
+                <td>2024-01-15</td>
+                <td><span style="background: #4caf50; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">تم التسليم</span></td>
+                <td>65,000 ريال</td>
+              </tr>
+              <tr>
+                <td>#002</td>
+                <td>Hyundai Elantra</td>
+                <td>2024-02-10</td>
+                <td><span style="background: #2196f3; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">قيد المعالجة</span></td>
+                <td>55,000 ريال</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Profile Section -->
+      <div id="profile" class="section">
+        <h2 style="color: var(--primary-color); margin-bottom: 20px;">👤 حسابي الشخصي</h2>
+        <form class="profile-form" onsubmit="handleProfileUpdate(event)">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" value="محمد أحمد" required>
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" value="info@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" value="+966 50 123 4567" required>
+          </div>
+          <div class="form-group">
+            <label>المدينة</label>
+            <input type="text" value="الرياض" required>
+          </div>
+          <div class="form-group">
+            <label>العنوان</label>
+            <input type="text" value="شارع النيل، الحي الدبلوماسي" required>
+          </div>
+          <button type="submit">حفظ التغييرات</button>
+        </form>
+      </div>
+
+      <!-- Settings Section -->
+      <div id="settings" class="section">
+        <h2 style="color: var(--primary-color); margin-bottom: 20px;">⚙️ الإعدادات</h2>
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+          <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="color: var(--text-dark); margin-bottom: 5px;">البريد الإلكتروني للإشعارات</h4>
+                <p style="color: var(--text-light); font-size: 14px;">استقبل تحديثات حول طلباتك والعروض الخاصة</p>
+              </div>
+              <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+          </div>
+          <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="color: var(--text-dark); margin-bottom: 5px;">التنبيهات عبر SMS</h4>
+                <p style="color: var(--text-light); font-size: 14px;">احصل على رسائل نصية لتحديثات الطلبات</p>
+              </div>
+              <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+          </div>
+          <button class="checkout-btn" onclick="changePassword()">تغيير كلمة المرور</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      
+      // Hide all nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      // Show selected section
+      document.getElementById(sectionId).classList.add('active');
+      
+      // Mark nav link as active
+      event.target.classList.add('active');
+    }
+
+    function checkout() {
+      alert('سيتم الانتقال إلى صفحة الدفع...');
+    }
+
+    function changePassword() {
+      const newPassword = prompt('أدخل كلمة المرور الجديدة:');
+      if (newPassword) {
+        alert('تم تغيير كلمة المرور بنجاح!');
+      }
+    }
+
+    function handleProfileUpdate(e) {
+      e.preventDefault();
+      alert('تم حفظ التغييرات بنجاح!');
+    }
+
+    function logout() {
+      if (confirm('هل أنت متأكد من رغبتك في تسجيل الخروج؟')) {
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+
+  <!-- Footer -->
+  <footer class="footer" style="position: relative; margin-top: 50px;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 30px;">
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">عن AutoDrive</h4>
+        <p style="opacity: 0.8; line-height: 1.6; font-size: 14px;">منصة موثوقة لبيع وشراء السيارات الفاخرة والحديثة. نوفر أفضل الأسعار والخدمات العالمية.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">الخدمات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🔍 فحص شامل</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">💳 تمويل مرن</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🚚 توصيل مجاني</a></li>
+          <li style="margin-bottom: 10px;"><a href="services.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">🛡️ ضمان شامل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">معلومات</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 10px;"><a href="about.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">عننا</a></li>
+          <li style="margin-bottom: 10px;"><a href="blog.html" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">المدونة</a></li>
+          <li style="margin-bottom: 10px;"><a href="index.html#contact" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">تواصل معنا</a></li>
+          <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 18px;">تابعنا</h4>
+        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+          <a href="https://facebook.com/autodrive" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" style="color: white; text-decoration: none; opacity: 0.8; font-weight: bold;">f</a>
+          <a href="https://twitter.com/autodrive" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Twitter" style="color: white; text-decoration: none; opacity: 0.8; font-weight: bold;">𝕏</a>
+          <a href="https://instagram.com/autodrive" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram" style="color: white; text-decoration: none; opacity: 0.8;">📷</a>
+          <a href="https://linkedin.com/company/autodrive" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn" style="color: white; text-decoration: none; opacity: 0.8; font-weight: bold;">in</a>
+        </div>
+        <h4 style="margin-top: 30px; margin-bottom: 15px; font-size: 16px;">الاتصال</h4>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📞 +966 50 123 4567</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">✉️ info@autodrive.com</p>
+        <p style="opacity: 0.8; font-size: 14px; margin: 5px 0;">📍 الرياض، السعودية</p>
+      </div>
+    </div>
+    <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+      <p style="margin-bottom: 15px;">&copy; 2024 AutoDrive. جميع الحقوق محفوظة.</p>
+      <p style="opacity: 0.8; font-size: 12px;">موقع آمن وموثوق | حماية البيانات الشخصية | شهادات أمان دولية 🔒</p>
+    </div>
+  </footer>
+</footer>
+  <script src="script.js"></script>
+</body>
+</html>
